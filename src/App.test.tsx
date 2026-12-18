@@ -99,3 +99,19 @@ test('reduced-motion overrides come last in the stylesheet', () => {
   // only one top-level rule (the media block itself) may follow, or later rules win
   expect(css.slice(start).match(/^[^\s}]/gm)).toHaveLength(1)
 })
+
+test('hero shows the name as a decorative ASCII banner', () => {
+  render(<App />)
+  const banner = document.querySelector('.banner')!
+  expect(banner).toHaveAttribute('aria-hidden', 'true')
+  expect(banner.tagName.toLowerCase()).toBe('svg')
+  // solid blocks are drawn as one rect per horizontal run, plus a shadow copy
+  expect(banner.querySelectorAll('rect').length).toBeGreaterThan(20)
+})
+
+test('status bar shows the vim mode', () => {
+  render(<App />)
+  const bar = document.querySelector('.statusbar')!
+  expect(bar).toHaveAttribute('aria-hidden', 'true')
+  expect(bar.textContent).toContain('NORMAL')
+})

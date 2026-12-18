@@ -13,10 +13,31 @@ const tree: [prefix: string, href: string, label: string][] = [
   ['└── ', '#contact', 'contact.md'],
 ]
 
+// "FELIX" in figlet's ANSI Shadow font; only the solid blocks are drawn, as crisp SVG rects
+const banner = [
+  '███████╗███████╗██╗     ██╗██╗  ██╗',
+  '██╔════╝██╔════╝██║     ██║╚██╗██╔╝',
+  '█████╗  █████╗  ██║     ██║ ╚███╔╝ ',
+  '██╔══╝  ██╔══╝  ██║     ██║ ██╔██╗ ',
+  '██║     ███████╗███████╗██║██╔╝ ██╗',
+  '╚═╝     ╚══════╝╚══════╝╚═╝╚═╝  ╚═╝',
+]
+const CELL_W = 0.6 // a terminal cell is 0.6 wide by 1 tall
+const runs = banner.flatMap((line, y) =>
+  [...line.matchAll(/█+/g)].map((m) => ({ x: m.index * CELL_W, y, w: m[0].length * CELL_W })),
+)
+const bannerWidth = banner[0].length * CELL_W
+
 export default function Hero() {
   return (
     <header className="hero">
       <div>
+        <svg className="banner print" style={step(0)} aria-hidden="true" viewBox={`0 0 ${bannerWidth + 0.4} ${banner.length + 0.5}`} shapeRendering="crispEdges">
+          <g className="shadow" transform="translate(0.4 0.5)">
+            {runs.map((r) => <rect key={`${r.x},${r.y}`} x={r.x} y={r.y} width={r.w} height={1} />)}
+          </g>
+          {runs.map((r) => <rect key={`${r.x},${r.y}`} x={r.x} y={r.y} width={r.w} height={1} />)}
+        </svg>
         <p className="prompt print" style={step(0)}>
           <span aria-hidden="true">$ whoami → </span>
           {profile.who}
