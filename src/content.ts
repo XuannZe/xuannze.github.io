@@ -60,7 +60,7 @@ export const projects: Project[] = [
 export const experience = [
   {
     role: 'Laboratory Assistant',
-    place: 'Software Laboratory Center, BINUS University (Kemanggisan)',
+    place: 'Software Laboratory Center, BINUS University',
     detail: 'Teach programming classes and help students debug their code.',
   },
   {
