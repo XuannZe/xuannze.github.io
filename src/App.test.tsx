@@ -69,3 +69,13 @@ test('decorative CSS text is hidden from screen readers', () => {
   expect(visible.length).toBeGreaterThan(0)
   for (const [, , rest] of visible) expect(rest.trim()).toBe("/ ''")
 })
+
+test('game project has its name and screenshot', () => {
+  render(<App />)
+  const game = document.querySelector('#unity-game') as HTMLElement
+  expect(within(game).getByRole('heading', { level: 3 })).toHaveTextContent('Realm of Wisdom')
+  const imgs = game.querySelectorAll('img')
+  expect(imgs).toHaveLength(1)
+  expect(imgs[0]).toHaveAttribute('loading', 'lazy')
+  expect(imgs[0].getAttribute('alt')).toBeTruthy()
+})

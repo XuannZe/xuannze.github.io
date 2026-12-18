@@ -18,7 +18,7 @@ All text lives in `src/content.ts`. Colors are the variables at the top of `src/
 ## Still to fill in (search for `TODO`)
 
 - `profile.freelance` in `src/content.ts`: your Fiverr / Upwork / Contra profile link
-- The Unity game: name, summary, highlight, and screenshots in `src/assets/`
+- More gameplay screenshots for Realm of Wisdom (dungeon, overworld) in `src/assets/`
 
 Anything still containing `TODO` is hidden on the live site automatically, so you can publish before these are done.
 

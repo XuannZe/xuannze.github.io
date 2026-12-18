@@ -119,7 +119,7 @@ a { color: var(--accent); }
 .stack { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 1.25rem 0 2rem; }
 .stack li { font: 400 0.8125rem/1 var(--mono); border: 1px solid var(--line); color: var(--dim); padding: 0.4rem 0.6rem; border-radius: 3px; }
 .shots { display: grid; gap: 1.25rem; align-items: start; }
-@media (min-width: 760px) { .shots { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) { .shots { grid-template-columns: 1fr 1fr; } .shots img:only-child { grid-column: 1 / -1; } }
 .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
 
 .entry { margin-bottom: 2rem; }

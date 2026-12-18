@@ -1,5 +1,6 @@
 import flexChart from './assets/flex-chart.webp'
 import flexTrade from './assets/flex-trade.webp'
+import gameMenu from './assets/game-menu.webp'
 
 export const profile = {
   name: 'Felix',
@@ -49,11 +50,17 @@ export const projects: Project[] = [
   },
   {
     id: 'unity-game',
-    title: 'TODO: game name',
-    summary: 'TODO: one sentence on what the game is and what the player does.',
-    highlights: ['TODO: the mechanic or system you are proudest of.'],
+    title: 'Realm of Wisdom',
+    summary:
+      'A 3D fantasy adventure in Unity: explore a generated world, clear generated dungeons and solve turn-based puzzle minigames.',
+    highlights: [
+      'Overworld generated with Wave Function Collapse, built from seeded chunks so the same seed always gives the same world.',
+      'Dungeons generated with a random walk, with rooms connected by a minimum spanning tree (Kruskal and union-find), plus locked doors and keys.',
+      'Two equipment slots with a stat comparison, and a shop for buying and selling items.',
+      'Save and load system, and turn-based minigames between exploration.',
+    ],
     stack: ['Unity', 'C#'],
-    images: [],
+    images: [{ src: gameMenu, alt: 'Realm of Wisdom main menu: a castle wall and three adventurers around a campfire', width: 1200, height: 675 }],
   },
 ]
 
