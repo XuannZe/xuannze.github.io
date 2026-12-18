@@ -155,28 +155,6 @@ a { color: var(--accent); }
 .footer p:first-child::after { content: '_' / ''; animation: blink 1s steps(1) infinite; }
 
 
-/* vim-style status line */
-body { padding-bottom: 2rem; }
-.statusbar {
-  position: fixed;
-  inset: auto 0 0 0;
-  z-index: 10;
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  height: 1.75rem;
-  padding-right: 1rem;
-  font: 400 0.75rem/1 var(--mono);
-  background: var(--panel);
-  border-top: 1px solid var(--line);
-  color: var(--dim);
-  white-space: nowrap;
-}
-.statusbar .mode { background: var(--accent); color: var(--bg); font-weight: 700; padding: 0 0.75rem; align-self: stretch; display: flex; align-items: center; }
-.statusbar .path { color: var(--text); overflow: hidden; text-overflow: ellipsis; }
-.statusbar .pos { margin-left: auto; }
-@media (max-width: 480px) { .statusbar .meter { display: none; } }
-
 /* keep last: overrides every animation above */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

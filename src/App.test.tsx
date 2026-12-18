@@ -101,9 +101,3 @@ test('reduced-motion overrides come last in the stylesheet', () => {
 })
 
 
-test('status bar shows the vim mode', () => {
-  render(<App />)
-  const bar = document.querySelector('.statusbar')!
-  expect(bar).toHaveAttribute('aria-hidden', 'true')
-  expect(bar.textContent).toContain('NORMAL')
-})
