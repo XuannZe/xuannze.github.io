@@ -1,9 +1,9 @@
+import Panel from './Panel'
 import { experience } from '../content'
 
 export default function Experience() {
   return (
-    <section id="experience" className="section">
-      <h2>experience.md</h2>
+    <Panel id="experience" cmd="cat" file="experience.md">
       {experience.map((e) => (
         <div key={e.role} className="entry">
           <h3>{e.role}</h3>
@@ -11,6 +11,6 @@ export default function Experience() {
           <p>{e.detail}</p>
         </div>
       ))}
-    </section>
+    </Panel>
   )
 }

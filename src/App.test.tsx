@@ -79,3 +79,23 @@ test('game project has its name and screenshot', () => {
   expect(imgs[0]).toHaveAttribute('loading', 'lazy')
   expect(imgs[0].getAttribute('alt')).toBeTruthy()
 })
+
+test('section headings are shown when IntersectionObserver is unavailable', () => {
+  render(<App />)
+  const headings = screen.getAllByRole('heading', { level: 2 })
+  expect(headings).toHaveLength(4)
+  for (const h of headings) expect(h).toHaveClass('typed')
+})
+
+test('footer closes the terminal session', () => {
+  render(<App />)
+  expect(screen.getByRole('contentinfo')).toHaveTextContent('$ exit')
+})
+
+test('reduced-motion overrides come last in the stylesheet', () => {
+  const css = readFileSync('src/styles.css', 'utf8')
+  const start = css.indexOf('@media (prefers-reduced-motion: reduce)')
+  expect(start).toBeGreaterThan(-1)
+  // only one top-level rule (the media block itself) may follow, or later rules win
+  expect(css.slice(start).match(/^[^\s}]/gm)).toHaveLength(1)
+})

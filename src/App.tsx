@@ -14,6 +14,10 @@ export default function App() {
         <Services />
         <Contact />
       </main>
+      <footer className="footer">
+        <p>$ exit</p>
+        <p className="dim">logout. Built with React and Vite, © 2026 Felix.</p>
+      </footer>
     </div>
   )
 }

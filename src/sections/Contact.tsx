@@ -1,9 +1,9 @@
+import Panel from './Panel'
 import { profile, publishable } from '../content'
 
 export default function Contact() {
   return (
-    <section id="contact" className="section">
-      <h2>contact.md</h2>
+    <Panel id="contact" cmd="cat" file="contact.md">
       <p>Tell me what you want to build and when you need it.</p>
       <p>
         <a href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -16,6 +16,6 @@ export default function Contact() {
           </span>
         ))}
       </p>
-    </section>
+    </Panel>
   )
 }

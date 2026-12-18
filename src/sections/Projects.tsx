@@ -1,9 +1,9 @@
+import Panel from './Panel'
 import { projects, publishable } from '../content'
 
 export default function Projects() {
   return (
-    <section id="projects" className="section">
-      <h2>projects/</h2>
+    <Panel id="projects" cmd="ls" file="projects/">
       {publishable(projects).map((p) => (
         <article key={p.id} id={p.id} className="project">
           <h3>{p.title}</h3>
@@ -23,6 +23,6 @@ export default function Projects() {
           )}
         </article>
       ))}
-    </section>
+    </Panel>
   )
 }
