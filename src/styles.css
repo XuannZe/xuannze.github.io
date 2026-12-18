@@ -17,6 +17,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font: 400 1rem/1.5 var(--sans);
@@ -36,7 +37,8 @@ a { color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cursor::after { animation: none; }
+  .cursor::after, .print { animation: none; }
+  .tree a { transition: none; }
 }
 
 .page { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
@@ -45,12 +47,34 @@ a { color: var(--accent); }
 
 /* hero */
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   gap: 2.5rem;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
   padding: 4rem 0 3rem;
 }
+/* dot grid behind the hero, full-bleed, fading out downwards */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background-image: radial-gradient(rgb(255 255 255 / 0.14) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 80% at 65% 35%, #000 30%, transparent 75%);
+}
+
+/* page-load sequence: each piece "prints" like terminal output */
+.print { animation: print 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
+@keyframes print { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } }
+
+/* soft glow on the tree window so it reads as the focal point */
+.window { box-shadow: 0 24px 80px -24px rgb(255 255 255 / 0.08); background: var(--bg); }
+.tree a { transition: color 0.15s, padding-left 0.15s; }
+.tree a:hover, .tree a:focus-visible { padding-left: 0.35rem; }
+
 @media (min-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: min(85vh, 760px); }
 }
